@@ -1,9 +1,13 @@
+html {
+  /* A single fluid root size drives every rem value below, so the whole UI
+     scales together like a zoom (same proportions) instead of individual
+     pieces stretching. Grows gently past 1080p and tops out for 4K+ displays. */
+  font-size: clamp(14px, 0.42vw + 10px, 26px);
+  height: 100%;
+}
+
 :root {
   color-scheme: dark;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #0d121b;
-  color: #eef2f8;
-  font-synthesis: none;
 }
 
 * {
@@ -11,10 +15,16 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  overflow-x: hidden;
   background: #0d121b;
+  color: #eef2f8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
 }
 
 button,
@@ -24,38 +34,42 @@ select {
 }
 
 .app-shell {
-  width: min(1240px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 26px 0 40px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(1rem, 2vw, 2rem) clamp(1rem, 2.5vw, 2.5rem);
 }
 
 .brand {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 22px;
+  gap: 0.5rem;
+  margin-bottom: 1.375rem;
 }
 
 .brand h1 {
   margin: 0;
   color: #cbd4e2;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.04rem;
 }
 
 .brand__icon {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
+  flex-shrink: 0;
   place-items: center;
-  border-radius: 7px;
+  border-radius: 0.4375rem;
   background: #4a5668;
 }
 
 .brand__icon svg {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
   fill: #eef2f8;
 }
 
@@ -63,15 +77,15 @@ select {
 
 .dashboard {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(15rem, 20%) minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: start;
 }
 
 .right-column {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
   min-width: 0;
 }
 
@@ -80,15 +94,16 @@ select {
 .controls {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
+  align-self: start;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
   color: #c3cbd8;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -96,9 +111,9 @@ select,
 input[type="date"],
 .money-input {
   width: 100%;
-  height: 42px;
+  height: 2.625rem;
   border: 1px solid #333f52;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   background: #1a2332;
   color: #eef2f8;
   transition: border-color 150ms, box-shadow 150ms;
@@ -106,15 +121,15 @@ input[type="date"],
 
 select,
 input[type="date"] {
-  padding: 0 12px;
+  padding: 0 0.75rem;
   appearance: none;
   background-image:
     linear-gradient(45deg, transparent 50%, #93a0b4 50%),
     linear-gradient(135deg, #93a0b4 50%, transparent 50%);
   background-position:
-    calc(100% - 16px) calc(50% - 3px),
-    calc(100% - 11px) calc(50% - 3px);
-  background-size: 5px 5px;
+    calc(100% - 1rem) calc(50% - 0.1875rem),
+    calc(100% - 0.6875rem) calc(50% - 0.1875rem);
+  background-size: 0.3125rem 0.3125rem;
   background-repeat: no-repeat;
 }
 
@@ -131,7 +146,7 @@ select:focus,
 input:focus {
   outline: 0;
   border-color: #7194c9;
-  box-shadow: 0 0 0 3px rgba(113, 148, 201, 0.15);
+  box-shadow: 0 0 0 0.1875rem rgba(113, 148, 201, 0.15);
 }
 
 .money-input {
@@ -142,23 +157,24 @@ input:focus {
 
 .money-input:focus-within {
   border-color: #7194c9;
-  box-shadow: 0 0 0 3px rgba(113, 148, 201, 0.15);
+  box-shadow: 0 0 0 0.1875rem rgba(113, 148, 201, 0.15);
 }
 
 .currency-symbol {
   display: grid;
-  width: 34px;
+  width: 2.125rem;
   height: 100%;
+  flex-shrink: 0;
   place-items: center;
   border-right: 1px solid #333f52;
   color: #93a0b4;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .money-input input {
-  width: calc(100% - 34px);
+  width: calc(100% - 2.125rem);
   height: 100%;
-  padding: 0 12px;
+  padding: 0 0.75rem;
   border: 0;
   outline: 0;
   background: transparent;
@@ -169,42 +185,42 @@ input:focus {
 
 .visualization-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 24px;
-  padding: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 22%);
+  gap: 1.5rem;
+  padding: 1.25rem;
   border: 1px solid #263147;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background: #141b28;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1.25rem 3.4375rem rgba(0, 0, 0, 0.25);
 }
 
 .chart-panel {
   position: relative;
   min-width: 0;
-  padding-left: 22px;
+  padding-left: 1.375rem;
 }
 
 .axis-title {
   position: absolute;
   top: 50%;
-  left: -4px;
+  left: -0.25rem;
   color: #6c7a91;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.025rem;
   transform: translateY(-50%) rotate(180deg);
   writing-mode: vertical-rl;
 }
 
 .chart {
   position: relative;
-  height: 350px;
-  padding-right: 10px;
+  min-height: 15rem;
+  padding-right: 0.625rem;
 }
 
 .grid-lines {
   position: absolute;
-  inset: 0 10px 0 36px;
+  inset: 0 0.625rem 0 2.25rem;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -219,22 +235,24 @@ input:focus {
 .bar-rows {
   position: relative;
   z-index: 1;
-  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
 }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
+  height: 2.25rem;
+  grid-template-columns: 1.625rem minmax(0, 1fr);
   align-items: center;
-  height: 16.666%;
-  gap: 10px;
+  gap: 0.625rem;
   cursor: default;
 }
 
 .bar-tick {
   position: relative;
   color: #8a97aa;
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-align: right;
 }
 
@@ -242,16 +260,16 @@ input:focus {
   content: "";
   position: absolute;
   top: 50%;
-  right: -6px;
-  width: 4px;
+  right: -0.375rem;
+  width: 0.25rem;
   height: 1px;
   background: #4a5668;
 }
 
 .bar-track {
   position: relative;
-  height: 28px;
-  padding-right: 10px;
+  height: 1.75rem;
+  padding-right: 0.625rem;
 }
 
 .bar {
@@ -265,7 +283,7 @@ input:focus {
 
 .bar--prospects {
   z-index: 1;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 0.1875rem 0.1875rem 0;
   background: linear-gradient(90deg, #7389a9, #8fa6c9);
 }
 
@@ -276,7 +294,7 @@ input:focus {
 
 .bar--customers {
   z-index: 3;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 0.125rem 0.125rem 0;
   background: #324560;
 }
 
@@ -288,13 +306,13 @@ input:focus {
   position: absolute;
   z-index: 5;
   width: max-content;
-  min-width: 140px;
-  padding: 8px 11px;
+  min-width: 8.75rem;
+  padding: 0.5rem 0.6875rem;
   border: 1px solid #aeb8c7;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: #cdd4e0;
   color: #222c3a;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.6;
   pointer-events: none;
 }
@@ -306,26 +324,27 @@ input:focus {
 }
 
 .chart-tooltip strong {
-  margin-bottom: 2px;
+  margin-bottom: 0.125rem;
 }
 
 .axis {
   display: flex;
+  flex-shrink: 0;
   justify-content: space-between;
-  margin: 8px 10px 0 36px;
+  margin: 0.5rem 0.625rem 0 2.25rem;
   color: #6c7a91;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 
 .metric-cards {
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .metric-card {
-  padding: 15px 16px 13px;
-  border-radius: 7px;
+  padding: 0.9375rem 1rem 0.8125rem;
+  border-radius: 0.4375rem;
   background: linear-gradient(150deg, #aebbcf 0%, #9fadc4 100%);
   color: #1c2534;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.3);
@@ -333,15 +352,15 @@ input:focus {
 
 .metric-title {
   display: grid;
-  grid-template-columns: 18px 1fr auto;
+  grid-template-columns: 1.125rem 1fr auto;
   align-items: center;
-  gap: 7px;
-  font-size: 12px;
+  gap: 0.4375rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 .metric-title strong {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .metric-icon {
@@ -351,23 +370,23 @@ input:focus {
 }
 
 .metric-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
   fill: currentColor;
 }
 
 .metric-number {
   display: block;
-  margin: 8px 0 8px;
-  font-size: 30px;
+  margin: 0.5rem 0;
+  font-size: 1.875rem;
   font-weight: 700;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.0375rem;
 }
 
 .progress {
-  height: 9px;
+  height: 0.5625rem;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   background: rgba(40, 52, 71, 0.28);
 }
 
@@ -383,13 +402,14 @@ input:focus {
 
 .sliders-card {
   display: grid;
+  flex-shrink: 0;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  padding: 20px 22px;
+  gap: 2rem;
+  padding: 1.25rem 1.375rem;
   border: 1px solid #263147;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background: #141b28;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1.25rem 3.4375rem rgba(0, 0, 0, 0.25);
 }
 
 .slider-group {
@@ -400,15 +420,15 @@ input:focus {
 .slider-heading {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 0.625rem;
   color: #c3cbd8;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 input[type="range"] {
   width: 100%;
-  height: 18px;
+  height: 1.125rem;
   margin: 0;
   appearance: none;
   background: transparent;
@@ -416,15 +436,15 @@ input[type="range"] {
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 3px;
+  height: 0.25rem;
+  border-radius: 0.1875rem;
   background: #4a5a71;
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.375rem;
   appearance: none;
   border: 2px solid #141b28;
   border-radius: 50%;
@@ -433,14 +453,14 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input[type="range"]::-moz-range-track {
-  height: 4px;
-  border-radius: 3px;
+  height: 0.25rem;
+  border-radius: 0.1875rem;
   background: #4a5a71;
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   border: 2px solid #141b28;
   border-radius: 50%;
   background: #e4e9f1;
@@ -456,11 +476,16 @@ input[type="range"]::-moz-range-thumb {
   .controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 1rem;
+    align-self: stretch;
   }
 
   .visualization-card {
     grid-template-columns: 1fr;
+  }
+
+  .chart {
+    min-height: 18rem;
   }
 
   .metric-cards {
@@ -475,6 +500,7 @@ input[type="range"]::-moz-range-thumb {
 
   .sliders-card {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .metric-cards {
@@ -482,6 +508,6 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .chart {
-    height: 280px;
+    min-height: 16rem;
   }
 }
