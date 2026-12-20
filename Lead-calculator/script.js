@@ -1,5 +1,13 @@
 const RTL_LOCALES = new Set(["ar-SA", "ur-PK"]);
 
+// Default currency matched to each language's primary country, applied when
+// the user switches language. The currency field remains manually overridable.
+const DEFAULT_CURRENCY_BY_LOCALE = {
+  "en-US": "USD", "bg-BG": "BGN", "de-DE": "EUR", "fr-FR": "EUR",
+  "es-ES": "EUR", "ru-RU": "RUB", "pt-PT": "EUR", "ar-SA": "SAR",
+  "ja-JP": "JPY", "zh-CN": "CNY", "hi-IN": "INR", "ur-PK": "PKR"
+};
+
 // One flat dictionary per locale; keys map 1:1 to data-i18n / data-i18n-aria
 // attributes in index.html plus the dynamically built chart/tooltip strings.
 const translations = {
@@ -207,7 +215,10 @@ function niceStep(rawStep) {
 }
 
 function updateCurrency() {
-  const symbols = { USD: "$", EUR: "€", GBP: "£", BGN: "лв" };
+  const symbols = {
+    USD: "$", EUR: "€", GBP: "£", BGN: "лв", RUB: "₽",
+    SAR: "ر.س", JPY: "¥", CNY: "CN¥", INR: "₹", PKR: "₨"
+  };
   document.querySelectorAll(".currency-symbol").forEach((element) => {
     element.textContent = symbols[currencyInput.value];
   });
@@ -348,6 +359,8 @@ barRows.addEventListener("mousemove", showTooltip);
 barRows.addEventListener("mouseleave", hideTooltip);
 
 languageInput.addEventListener("change", () => {
+  const defaultCurrency = DEFAULT_CURRENCY_BY_LOCALE[languageInput.value];
+  if (defaultCurrency) currencyInput.value = defaultCurrency;
   applyTranslations();
   updateForecast();
 });
