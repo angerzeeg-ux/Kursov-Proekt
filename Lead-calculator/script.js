@@ -1,4 +1,145 @@
+const RTL_LOCALES = new Set(["ar-SA", "ur-PK"]);
+
+// One flat dictionary per locale; keys map 1:1 to data-i18n / data-i18n-aria
+// attributes in index.html plus the dynamically built chart/tooltip strings.
+const translations = {
+  "en-US": {
+    language: "Language", currency: "Currency", campaignStart: "Campaign Start",
+    campaignEnd: "Campaign End", totalRevenue: "Total Revenue", avgOrderValue: "Avg. Order Value",
+    months: "Months", people: "people", prospects: "Prospects", leads: "Leads", customers: "Customers",
+    leadResponseRate: "Lead Response Rate", prospectResponseRate: "Prospect Response Rate",
+    monthHash: "Month", calculatorAria: "Lead prediction calculator",
+    funnelAria: "Predicted funnel results", conversionAria: "Conversion rates",
+    titleSuffix: "prospects needed"
+  },
+  "bg-BG": {
+    language: "Език", currency: "Валута", campaignStart: "Начало на кампанията",
+    campaignEnd: "Край на кампанията", totalRevenue: "Общ приход", avgOrderValue: "Средна стойност на поръчка",
+    months: "Месеци", people: "човека", prospects: "Контакти", leads: "Потенциални клиенти", customers: "Клиенти",
+    leadResponseRate: "Процент отговори от потенциални клиенти", prospectResponseRate: "Процент отговори от контакти",
+    monthHash: "Месец", calculatorAria: "Калкулатор за прогнозиране на клиенти",
+    funnelAria: "Прогнозирани резултати от фунията", conversionAria: "Процент на конверсия",
+    titleSuffix: "необходими контакти"
+  },
+  "de-DE": {
+    language: "Sprache", currency: "Währung", campaignStart: "Kampagnenstart",
+    campaignEnd: "Kampagnenende", totalRevenue: "Gesamtumsatz", avgOrderValue: "Ø Bestellwert",
+    months: "Monate", people: "Personen", prospects: "Interessenten", leads: "Leads", customers: "Kunden",
+    leadResponseRate: "Lead-Antwortrate", prospectResponseRate: "Interessenten-Antwortrate",
+    monthHash: "Monat", calculatorAria: "Lead-Prognoserechner",
+    funnelAria: "Prognostizierte Trichterergebnisse", conversionAria: "Konversionsraten",
+    titleSuffix: "benötigte Interessenten"
+  },
+  "fr-FR": {
+    language: "Langue", currency: "Devise", campaignStart: "Début de la campagne",
+    campaignEnd: "Fin de la campagne", totalRevenue: "Revenu total", avgOrderValue: "Valeur moyenne de commande",
+    months: "Mois", people: "personnes", prospects: "Prospects", leads: "Leads", customers: "Clients",
+    leadResponseRate: "Taux de réponse des leads", prospectResponseRate: "Taux de réponse des prospects",
+    monthHash: "Mois", calculatorAria: "Calculateur de prévision de prospects",
+    funnelAria: "Résultats prévus de l'entonnoir", conversionAria: "Taux de conversion",
+    titleSuffix: "prospects nécessaires"
+  },
+  "es-ES": {
+    language: "Idioma", currency: "Moneda", campaignStart: "Inicio de campaña",
+    campaignEnd: "Fin de campaña", totalRevenue: "Ingresos totales", avgOrderValue: "Valor medio del pedido",
+    months: "Meses", people: "personas", prospects: "Prospectos", leads: "Leads", customers: "Clientes",
+    leadResponseRate: "Tasa de respuesta de leads", prospectResponseRate: "Tasa de respuesta de prospectos",
+    monthHash: "Mes", calculatorAria: "Calculadora de predicción de clientes potenciales",
+    funnelAria: "Resultados previstos del embudo", conversionAria: "Tasas de conversión",
+    titleSuffix: "prospectos necesarios"
+  },
+  "ru-RU": {
+    language: "Язык", currency: "Валюта", campaignStart: "Начало кампании",
+    campaignEnd: "Конец кампании", totalRevenue: "Общий доход", avgOrderValue: "Средний чек",
+    months: "Месяцы", people: "человек", prospects: "Контакты", leads: "Лиды", customers: "Клиенты",
+    leadResponseRate: "Процент отклика лидов", prospectResponseRate: "Процент отклика контактов",
+    monthHash: "Месяц", calculatorAria: "Калькулятор прогнозирования лидов",
+    funnelAria: "Прогнозируемые результаты воронки", conversionAria: "Коэффициенты конверсии",
+    titleSuffix: "необходимо контактов"
+  },
+  "pt-PT": {
+    language: "Idioma", currency: "Moeda", campaignStart: "Início da campanha",
+    campaignEnd: "Fim da campanha", totalRevenue: "Receita total", avgOrderValue: "Valor médio do pedido",
+    months: "Meses", people: "pessoas", prospects: "Prospectos", leads: "Leads", customers: "Clientes",
+    leadResponseRate: "Taxa de resposta de leads", prospectResponseRate: "Taxa de resposta de prospectos",
+    monthHash: "Mês", calculatorAria: "Calculadora de previsão de leads",
+    funnelAria: "Resultados previstos do funil", conversionAria: "Taxas de conversão",
+    titleSuffix: "prospectos necessários"
+  },
+  "ar-SA": {
+    language: "اللغة", currency: "العملة", campaignStart: "بداية الحملة",
+    campaignEnd: "نهاية الحملة", totalRevenue: "إجمالي الإيرادات", avgOrderValue: "متوسط قيمة الطلب",
+    months: "الأشهر", people: "شخص", prospects: "العملاء المحتملون", leads: "العملاء المهتمون", customers: "العملاء",
+    leadResponseRate: "معدل استجابة العملاء المهتمين", prospectResponseRate: "معدل استجابة العملاء المحتملين",
+    monthHash: "الشهر", calculatorAria: "حاسبة توقع العملاء المحتملين",
+    funnelAria: "النتائج المتوقعة لمسار التحويل", conversionAria: "معدلات التحويل",
+    titleSuffix: "عميل محتمل مطلوب"
+  },
+  "ja-JP": {
+    language: "言語", currency: "通貨", campaignStart: "キャンペーン開始日",
+    campaignEnd: "キャンペーン終了日", totalRevenue: "総収益", avgOrderValue: "平均注文額",
+    months: "月数", people: "人", prospects: "見込み客", leads: "リード", customers: "顧客",
+    leadResponseRate: "リード反応率", prospectResponseRate: "見込み客反応率",
+    monthHash: "月", calculatorAria: "リード予測計算機",
+    funnelAria: "予測ファネル結果", conversionAria: "コンバージョン率",
+    titleSuffix: "人の見込み客が必要"
+  },
+  "zh-CN": {
+    language: "语言", currency: "货币", campaignStart: "活动开始日期",
+    campaignEnd: "活动结束日期", totalRevenue: "总收入", avgOrderValue: "平均订单价值",
+    months: "月份", people: "人", prospects: "潜在客户", leads: "线索", customers: "客户",
+    leadResponseRate: "线索响应率", prospectResponseRate: "潜在客户响应率",
+    monthHash: "月", calculatorAria: "线索预测计算器",
+    funnelAria: "预测漏斗结果", conversionAria: "转化率",
+    titleSuffix: "需要的潜在客户"
+  },
+  "hi-IN": {
+    language: "भाषा", currency: "मुद्रा", campaignStart: "अभियान आरंभ",
+    campaignEnd: "अभियान समाप्ति", totalRevenue: "कुल राजस्व", avgOrderValue: "औसत ऑर्डर मूल्य",
+    months: "महीने", people: "लोग", prospects: "संभावित ग्राहक", leads: "लीड्स", customers: "ग्राहक",
+    leadResponseRate: "लीड प्रतिक्रिया दर", prospectResponseRate: "संभावित ग्राहक प्रतिक्रिया दर",
+    monthHash: "महीना", calculatorAria: "लीड पूर्वानुमान कैलकुलेटर",
+    funnelAria: "पूर्वानुमानित फ़नल परिणाम", conversionAria: "रूपांतरण दरें",
+    titleSuffix: "आवश्यक संभावित ग्राहक"
+  },
+  "ur-PK": {
+    language: "زبان", currency: "کرنسی", campaignStart: "مہم کا آغاز",
+    campaignEnd: "مہم کا اختتام", totalRevenue: "کل آمدنی", avgOrderValue: "اوسط آرڈر ویلیو",
+    months: "مہینے", people: "افراد", prospects: "ممکنہ گاہک", leads: "لیڈز", customers: "گاہک",
+    leadResponseRate: "لیڈ ریسپانس ریٹ", prospectResponseRate: "ممکنہ گاہک ریسپانس ریٹ",
+    monthHash: "مہینہ", calculatorAria: "لیڈ پیشن گوئی کیلکولیٹر",
+    funnelAria: "متوقع فنل نتائج", conversionAria: "تبدیلی کی شرح",
+    titleSuffix: "درکار ممکنہ گاہک"
+  }
+};
+
+function getStrings() {
+  return translations[languageInput.value] || translations["en-US"];
+}
+
+// CJK labels conventionally attach directly to the number with no space.
+function formatWithUnit(amount, unit) {
+  return /^(ja-JP|zh-CN)$/.test(languageInput.value) ? `${amount}${unit}` : `${amount} ${unit}`;
+}
+
+function applyTranslations() {
+  const t = getStrings();
+  const isRtl = RTL_LOCALES.has(languageInput.value);
+  document.documentElement.lang = languageInput.value;
+  document.documentElement.dir = isRtl ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (t[key]) element.textContent = t[key];
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    const key = element.dataset.i18nAria;
+    if (t[key]) element.setAttribute("aria-label", t[key]);
+  });
+}
+
 const revenueInput = document.querySelector("#revenue");
+const languageInput = document.querySelector("#language");
 const orderValueInput = document.querySelector("#order-value");
 const leadRateInput = document.querySelector("#lead-rate");
 const prospectRateInput = document.querySelector("#prospect-rate");
@@ -28,7 +169,8 @@ const gridLines = document.querySelector("#grid-lines");
 const axis = document.querySelector("#chart-axis");
 const tooltip = document.querySelector("#chart-tooltip");
 
-const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const numberFormat = () =>
+  new Intl.NumberFormat(languageInput.value, { maximumFractionDigits: 0, numberingSystem: "latn" });
 const MS_PER_DAY = 86400000;
 const DAYS_PER_MONTH = 30.4368;
 const TICK_COUNT = 6;
@@ -87,19 +229,22 @@ function updateCurrency() {
 }
 
 function renderAxis(step) {
+  const t = getStrings();
+  const format = numberFormat();
   gridLines.replaceChildren(
     ...Array.from({ length: TICK_COUNT }, () => document.createElement("i"))
   );
   axis.replaceChildren(
     ...Array.from({ length: TICK_COUNT + 1 }, (_, index) => {
       const label = document.createElement("span");
-      label.textContent = `${numberFormat.format(index * step)} people`;
+      label.textContent = formatWithUnit(format.format(index * step), t.people);
       return label;
     })
   );
 }
 
 function renderBars(monthsCount, totals, domainMax) {
+  const format = numberFormat();
   barRows.replaceChildren(
     ...Array.from({ length: monthsCount }, (_, index) => {
       const month = index + 1;
@@ -110,9 +255,9 @@ function renderBars(monthsCount, totals, domainMax) {
       const row = document.createElement("div");
       row.className = "bar-row";
       row.dataset.month = String(month);
-      row.dataset.prospects = numberFormat.format(monthProspects);
-      row.dataset.leads = numberFormat.format(monthLeads);
-      row.dataset.customers = numberFormat.format(monthCustomers);
+      row.dataset.prospects = format.format(monthProspects);
+      row.dataset.leads = format.format(monthLeads);
+      row.dataset.customers = format.format(monthCustomers);
 
       const tick = document.createElement("span");
       tick.className = "bar-tick";
@@ -147,7 +292,7 @@ function showTooltip(event) {
   }
 
   tooltip.hidden = false;
-  tooltip.querySelector('[data-field="month"]').textContent = `Month #${row.dataset.month}`;
+  tooltip.querySelector('[data-field="month"]').textContent = `${getStrings().monthHash} #${row.dataset.month}`;
   tooltip.querySelector('[data-field="prospects"]').textContent = row.dataset.prospects;
   tooltip.querySelector('[data-field="leads"]').textContent = row.dataset.leads;
   tooltip.querySelector('[data-field="customers"]').textContent = row.dataset.customers;
@@ -194,9 +339,10 @@ function updateForecast() {
   const step = niceStep(prospects / TICK_COUNT);
   const domainMax = step * TICK_COUNT;
 
-  outputs.prospects.textContent = numberFormat.format(prospects);
-  outputs.leads.textContent = numberFormat.format(leads);
-  outputs.customers.textContent = numberFormat.format(customers);
+  const format = numberFormat();
+  outputs.prospects.textContent = format.format(prospects);
+  outputs.leads.textContent = format.format(leads);
+  outputs.customers.textContent = format.format(customers);
 
   const leadsPercent = (leads / prospects) * 100;
   const customersPercent = (customers / prospects) * 100;
@@ -213,7 +359,7 @@ function updateForecast() {
   renderBars(monthsCount, { prospects, leads, customers }, domainMax);
   updateCurrency();
 
-  document.title = `LeadPredictor — ${numberFormat.format(prospects)} prospects needed`;
+  document.title = `LeadPredictor — ${formatWithUnit(format.format(prospects), getStrings().titleSuffix)}`;
 }
 
 document.querySelector("#calculator-form").addEventListener("submit", (event) => {
@@ -222,6 +368,11 @@ document.querySelector("#calculator-form").addEventListener("submit", (event) =>
 
 barRows.addEventListener("mousemove", showTooltip);
 barRows.addEventListener("mouseleave", hideTooltip);
+
+languageInput.addEventListener("change", () => {
+  applyTranslations();
+  updateForecast();
+});
 
 [
   revenueInput,
@@ -235,5 +386,7 @@ barRows.addEventListener("mouseleave", hideTooltip);
   element.addEventListener("input", updateForecast);
   element.addEventListener("change", updateForecast);
 });
+
+applyTranslations();
 
 updateForecast();
