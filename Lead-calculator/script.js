@@ -307,8 +307,9 @@ function renderPie({ pie, yes, no, label }, yesValue, total) {
   const yesPercent = total > 0 ? (yesValue / total) * 100 : 0;
   pie.style.setProperty("--yes", `${yesPercent}%`);
   pie.setAttribute("aria-label", `${label}: ${Math.round(yesPercent)}%`);
-  yes.textContent = `${numberFormat.format(yesValue)} (${Math.round(yesPercent)}%)`;
-  no.textContent = `${numberFormat.format(noValue)} (${Math.round(total > 0 ? 100 - yesPercent : 0)}%)`;
+  const format = numberFormat();
+  yes.textContent = `${format.format(yesValue)} (${Math.round(yesPercent)}%)`;
+  no.textContent = `${format.format(noValue)} (${Math.round(total > 0 ? 100 - yesPercent : 0)}%)`;
 }
 
 function createBar(className, value, domainMax) {

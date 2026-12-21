@@ -581,6 +581,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .metric-cards {
+    order: -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
