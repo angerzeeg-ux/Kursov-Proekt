@@ -47,6 +47,21 @@ function parseDate(value, fallbackValue) {
   return new Date(fallbackYear, fallbackMonth - 1, fallbackDay);
 }
 
+function addYears(date, years) {
+  const result = new Date(date);
+  const month = result.getMonth();
+  result.setFullYear(result.getFullYear() + years);
+  if (result.getMonth() !== month) result.setDate(0);
+  return result;
+}
+
+function formatDateInput(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function computeMonthsCount(start, end) {
   const days = Math.max(1, Math.round((end - start) / MS_PER_DAY));
   return Math.max(1, Math.round(days / DAYS_PER_MONTH));
@@ -162,11 +177,18 @@ function updateForecast() {
 
   const start = parseDate(campaignStartInput.value, "2026-05-08");
   let end = parseDate(campaignEndInput.value, "2026-11-04");
-  campaignEndInput.min = campaignStartInput.value;
   if (end < start) {
     end = new Date(start);
-    campaignEndInput.value = campaignStartInput.value;
+    campaignEndInput.value = formatDateInput(start);
+  } else if (end > addYears(start, 1)) {
+    end = addYears(start, 1);
+    campaignEndInput.value = formatDateInput(end);
   }
+
+  campaignStartInput.min = formatDateInput(addYears(end, -1));
+  campaignStartInput.max = formatDateInput(end);
+  campaignEndInput.min = formatDateInput(start);
+  campaignEndInput.max = formatDateInput(addYears(start, 1));
   const monthsCount = computeMonthsCount(start, end);
 
   const step = niceStep(prospects / TICK_COUNT);
