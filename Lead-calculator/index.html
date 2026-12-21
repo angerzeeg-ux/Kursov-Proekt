@@ -17,38 +17,49 @@
         <h1>LeadPredictor</h1>
       </header>
 
-      <section class="dashboard" aria-label="Lead prediction calculator">
+      <section class="dashboard" aria-label="Lead prediction calculator" data-i18n-aria="calculatorAria">
         <form class="controls" id="calculator-form">
           <label class="field">
-            <span>Language</span>
-            <select id="language" aria-label="Language">
+            <span data-i18n="language">Language</span>
+            <select id="language" aria-label="Language" data-i18n-aria="language">
               <option value="en-US">🇺🇸 English</option>
               <option value="bg-BG">🇧🇬 Български</option>
+              <option value="de-DE">🇩🇪 Deutsch</option>
+              <option value="fr-FR">🇫🇷 Français</option>
+              <option value="es-ES">🇪🇸 Español</option>
+              <option value="ru-RU">🇷🇺 Русский</option>
+              <option value="pt-PT">🇵🇹 Português</option>
+              <option value="ar-SA">🇸🇦 العربية</option>
+              <option value="ja-JP">🇯🇵 日本語</option>
+              <option value="zh-CN">🇨🇳 中文</option>
+              <option value="hi-IN">🇮🇳 हिन्दी</option>
+              <option value="ur-PK">🇵🇰 اردو</option>
             </select>
           </label>
 
           <label class="field">
-            <span>Currency</span>
-            <select id="currency" aria-label="Currency">
+            <span data-i18n="currency">Currency</span>
+            <select id="currency" aria-label="Currency" data-i18n-aria="currency">
               <option value="USD">$ US Dollar</option>
               <option value="EUR">€ Euro</option>
               <option value="GBP">£ British Pound</option>
               <option value="BGN">лв Bulgarian Lev</option>
+              <option value="SAR">ر.س Saudi Riyal</option>
             </select>
           </label>
 
           <label class="field">
-            <span>Campaign Start</span>
+            <span data-i18n="campaignStart">Campaign Start</span>
             <input id="campaign-start" type="date" value="2026-05-08">
           </label>
 
           <label class="field">
-            <span>Campaign End</span>
+            <span data-i18n="campaignEnd">Campaign End</span>
             <input id="campaign-end" type="date" value="2026-11-04">
           </label>
 
           <label class="field">
-            <span>Total Revenue</span>
+            <span data-i18n="totalRevenue">Total Revenue</span>
             <div class="money-input">
               <span class="currency-symbol">$</span>
               <input id="revenue" type="number" min="0" step="100" value="10000">
@@ -56,7 +67,7 @@
           </label>
 
           <label class="field">
-            <span>Avg. Order Value</span>
+            <span data-i18n="avgOrderValue">Avg. Order Value</span>
             <div class="money-input">
               <span class="currency-symbol">$</span>
               <input id="order-value" type="number" min="1" step="10" value="1000">
@@ -65,17 +76,17 @@
         </form>
 
         <div class="right-column">
-          <section class="visualization-card" aria-label="Predicted funnel results">
+          <section class="visualization-card" aria-label="Predicted funnel results" data-i18n-aria="funnelAria">
             <div class="chart-panel">
-              <span class="axis-title" aria-hidden="true">Months</span>
+              <span class="axis-title" aria-hidden="true" data-i18n="months">Months</span>
               <div class="chart" id="chart">
                 <div class="grid-lines" id="grid-lines" aria-hidden="true"></div>
                 <div class="bar-rows" id="bar-rows"></div>
                 <div class="chart-tooltip" id="chart-tooltip" hidden role="status">
                   <strong data-field="month"></strong>
-                  <span>Prospects: <b data-field="prospects"></b></span>
-                  <span>Leads: <b data-field="leads"></b></span>
-                  <span>Customers: <b data-field="customers"></b></span>
+                  <span><span data-i18n="prospects">Prospects</span>: <b data-field="prospects"></b></span>
+                  <span><span data-i18n="leads">Leads</span>: <b data-field="leads"></b></span>
+                  <span><span data-i18n="customers">Customers</span>: <b data-field="customers"></b></span>
                 </div>
               </div>
               <div class="axis" id="chart-axis"></div>
@@ -87,7 +98,7 @@
                   <span class="metric-icon" aria-hidden="true">
                     <svg viewBox="0 0 16 16"><path d="M1 4.5 3 2h10l2 2.5v9a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"></path><path d="M1 4.5h14" fill="none" stroke="currentColor" stroke-width="1.1"></path></svg>
                   </span>
-                  <span>Prospects</span>
+                  <span data-i18n="prospects">Prospects</span>
                   <strong>100%</strong>
                 </div>
                 <output class="metric-number" id="prospects-value">125</output>
@@ -98,7 +109,7 @@
                   <span class="metric-icon" aria-hidden="true">
                     <svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.6"></circle><path d="M2.5 14c0-3.3 2.5-5 5.5-5s5.5 1.7 5.5 5"></path></svg>
                   </span>
-                  <span>Leads</span>
+                  <span data-i18n="leads">Leads</span>
                   <strong id="leads-percent">20%</strong>
                 </div>
                 <output class="metric-number" id="leads-value">25</output>
@@ -109,7 +120,7 @@
                   <span class="metric-icon" aria-hidden="true">
                     <svg viewBox="0 0 16 16"><path d="M4 2h8v3a4 4 0 0 1-8 0z"></path><path d="M4 3H2v1a3 3 0 0 0 2.3 2.9M12 3h2v1a3 3 0 0 1-2.3 2.9" fill="none" stroke="currentColor" stroke-width="1"></path><path d="M6.5 9h3v2h-3z"></path><path d="M5 13.5h6v1H5z"></path></svg>
                   </span>
-                  <span>Customers</span>
+                  <span data-i18n="customers">Customers</span>
                   <strong id="customers-percent">8%</strong>
                 </div>
                 <output class="metric-number" id="customers-value">10</output>
@@ -142,16 +153,17 @@
           </section>
 
           <section class="sliders-card" aria-label="Conversion rates">
+          <section class="sliders-card" aria-label="Conversion rates" data-i18n-aria="conversionAria">
             <div class="slider-group">
               <div class="slider-heading">
-                <label for="lead-rate">Lead Response Rate</label>
+                <label for="lead-rate" data-i18n="leadResponseRate">Lead Response Rate</label>
                 <output id="lead-rate-value">40.00%</output>
               </div>
               <input id="lead-rate" type="range" min="1" max="100" step="1" value="40">
             </div>
             <div class="slider-group">
               <div class="slider-heading">
-                <label for="prospect-rate">Prospect Response Rate</label>
+                <label for="prospect-rate" data-i18n="prospectResponseRate">Prospect Response Rate</label>
                 <output id="prospect-rate-value">20.00%</output>
               </div>
               <input id="prospect-rate" type="range" min="1" max="100" step="1" value="20">
