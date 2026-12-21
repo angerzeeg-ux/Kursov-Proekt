@@ -117,6 +117,30 @@ function renderBars(monthsCount, totals, domainMax) {
   );
 }
 
+const pies = {
+  prospect: {
+    pie: document.querySelector("#prospect-pie"),
+    yes: document.querySelector("#prospect-pie-yes"),
+    no: document.querySelector("#prospect-pie-no"),
+    label: "Prospect response"
+  },
+  lead: {
+    pie: document.querySelector("#lead-pie"),
+    yes: document.querySelector("#lead-pie-yes"),
+    no: document.querySelector("#lead-pie-no"),
+    label: "Lead conversion"
+  }
+};
+
+function renderPie({ pie, yes, no, label }, yesValue, total) {
+  const noValue = Math.max(0, total - yesValue);
+  const yesPercent = total > 0 ? (yesValue / total) * 100 : 0;
+  pie.style.setProperty("--yes", `${yesPercent}%`);
+  pie.setAttribute("aria-label", `${label}: ${Math.round(yesPercent)}%`);
+  yes.textContent = `${numberFormat.format(yesValue)} (${Math.round(yesPercent)}%)`;
+  no.textContent = `${numberFormat.format(noValue)} (${Math.round(total > 0 ? 100 - yesPercent : 0)}%)`;
+}
+
 function createBar(className, value, domainMax) {
   const bar = document.createElement("div");
   bar.className = `bar ${className}`;
@@ -186,6 +210,9 @@ function updateForecast() {
   progresses.prospects.style.width = "100%";
   progresses.leads.style.width = `${Math.min(100, leadsPercent)}%`;
   progresses.customers.style.width = `${Math.min(100, customersPercent)}%`;
+
+  renderPie(pies.prospect, leads, prospects);
+  renderPie(pies.lead, customers, leads);
 
   renderAxis(step);
   renderBars(monthsCount, { prospects, leads, customers }, domainMax);
